@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <link rel="stylesheet" href="lab2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="form-header">
+            <h1><i class="fas fa-user-graduate"></i> Student Registration Form</h1>
+            <p class="subtitle">Please fill in all required fields to complete your registration</p>
+        </header>
+        
+        <form id="registrationForm" action="#" method="POST">
+            
+            <!-- Task 1: Basic Form Structure -->
+            <fieldset class="form-section">
+                <legend><i class="fas fa-user"></i> Personal Information</legend>
+                
+                <div class="form-group">
+                    <label for="fullName"><i class="fas fa-signature"></i> Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    <div class="hint">Please enter your full name as per official documents</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="student@paf-iast.edu.pk" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="dob"><i class="fas fa-calendar-alt"></i> Date of Birth</label>
+                        <input type="date" id="dob" name="dob">
+                    </div>
+                    
+                    <div class="form-group half">
+                        <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+92 123 4567890">
+                    </div>
+                </div>
+            </fieldset>
+            
+            <!-- Task 3: Grouped Fields with Fieldset -->
+            <fieldset class="form-section">
+                <legend><i class="fas fa-graduation-cap"></i> Academic Details</legend>
+                
+                <div class="form-group">
+                    <label for="studentId"><i class="fas fa-id-card"></i> Student ID *</label>
+                    <input type="text" id="studentId" name="studentId" placeholder="S20230001" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="department"><i class="fas fa-building"></i> Department *</label>
+                        <select id="department" name="department" required>
+                            <option value="" disabled selected>Select Department</option>
+                            <option value="cs">Computer Science</option>
+                            <option value="se">Software Engineering</option>
+                            <option value="ds">Data Science</option>
+                            <option value="ai">Artificial Intelligence</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group half">
+                        <label for="year"><i class="fas fa-calendar"></i> Year of Study *</label>
+                        <select id="year" name="year" required>
+                            <option value="" disabled selected>Select Year</option>
+                            <option value="1">First Year</option>
+                            <option value="2">Second Year</option>
+                            <option value="3">Third Year</option>
+                            <option value="4">Fourth Year</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="courses"><i class="fas fa-book"></i> Preferred Courses (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="courses" value="web"> Web Development
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="courses" value="ml"> Machine Learning
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="courses" value="db"> Database Systems
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="courses" value="net"> Computer Networks
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+            
+             <!--TASK 4: REQUIRED FIELDS AND FOCUS STYLING -->
+            <!-- Account Information -->
+            <fieldset class="form-section">
+                <legend><i class="fas fa-lock"></i> Account Information</legend>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="password"><i class="fas fa-key"></i> Password *</label>
+                        <input type="password" id="password" name="password" placeholder="Minimum 8 characters" required minlength="8">
+                        <div class="password-strength">
+                            <div class="strength-bar"></div>
+                            <span class="strength-text">Password strength</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group half">
+                        <label for="confirmPassword"><i class="fas fa-key"></i> Confirm Password *</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <!-- Additional Information -->
+            <fieldset class="form-section">
+                <legend><i class="fas fa-info-circle"></i> Additional Information</legend>
+                
+                <div class="form-group">
+                    <label for="bio"><i class="fas fa-edit"></i> Short Biography</label>
+                    <textarea id="bio" name="bio" rows="4" placeholder="Tell us about your academic interests, achievements, or career goals..."></textarea>
+                    <div class="char-count">Maximum 500 characters</div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-bell"></i> Notification Preferences</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="notifications" value="email" checked> Email Notifications
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="notifications" value="sms"> SMS Notifications
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="notifications" value="both"> Both Email & SMS
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group terms">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms" required>
+                        <span>I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a> *</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- TASK 5: CENTERED FORM AND AESTHETIC STYLING -->
+            <!-- Submit Buttons -->
+            <div class="button-group">
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Submit Registration
+                </button>
+                <button type="reset" class="btn-reset">
+                    <i class="fas fa-redo"></i> Clear Form
+                </button>
+            </div>
+            
+            <div class="form-footer">
+                <p><i class="fas fa-info-circle"></i> Fields marked with * are required</p>
+            </div>
+        </form>
+    </div>
+    
+</body>
+</html>
